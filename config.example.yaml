@@ -1,0 +1,10 @@
+ollama:
+  base_url: http://localhost:11434
+  default_model: dolphin3:8b
+  chat_model: nous-hermes2-mixtral:latest
+  embed_model: dolphin3:8b
+  timeout: 120
+
+agent:
+  max_iterations: 10
+  verbose: true

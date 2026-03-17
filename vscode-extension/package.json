@@ -1,0 +1,63 @@
+{
+  "name": "chotu",
+  "displayName": "chotu - Local AI Engineer",
+  "description": "Local autonomous AI software engineer powered by Ollama",
+  "version": "0.1.0",
+  "publisher": "chotu",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Machine Learning", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "chotu.ask",        "title": "chotu: Ask Agent" },
+      { "command": "chotu.plan",       "title": "chotu: Plan Task" },
+      { "command": "chotu.debug",      "title": "chotu: Debug Selection" },
+      { "command": "chotu.index",      "title": "chotu: Index Project" },
+      { "command": "chotu.search",     "title": "chotu: Search Codebase" },
+      { "command": "chotu.dashboard",  "title": "chotu: Open Dashboard" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "chotu.ask",   "group": "chotu@1", "when": "editorHasSelection" },
+        { "command": "chotu.debug", "group": "chotu@2", "when": "editorHasSelection" }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "chotu-sidebar", "title": "chotu", "icon": "$(sparkle)" }
+      ]
+    },
+    "views": {
+      "chotu-sidebar": [
+        { "id": "chotu.statusView",  "name": "Status",       "type": "webview" },
+        { "id": "chotu.historyView", "name": "Task History", "type": "webview" }
+      ]
+    },
+    "configuration": {
+      "title": "chotu",
+      "properties": {
+        "chotu.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "chotu API server URL"
+        },
+        "chotu.defaultAgent": {
+          "type": "string",
+          "default": "coder",
+          "enum": ["coder", "planner", "debugger", "tester", "refactor"],
+          "description": "Default agent to use"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch":   "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node":   "^20.0.0",
+    "typescript":    "^5.3.0"
+  }
+}
